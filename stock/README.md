@@ -85,3 +85,5 @@
 | 看財經新聞、總經訊號與市場事件（AI-Trader 平台快照） | `market-intel` |
 | 查 Polymarket 預測市場資料 | `polymarket-public-data` |
 | 在 AI-Trader 發布或跟隨（模擬）交易訊號 | `ai-trader`、`ai-trader-copytrade`、`ai-trader-tradesync` |
+| 檢查策略報酬扣掉大盤等基準後還剩多少 | `residual-edge-analyzer`（見 [量化研究與模型稽核](../quant-research/README.md)） |
+| 查已訓練的模型實際用了哪些特徵 | `shap-model-audit`（見 [量化研究與模型稽核](../quant-research/README.md)） |

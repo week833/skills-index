@@ -1,8 +1,14 @@
-# 📝 文件維護與查核
+# 📝 文件與 Skill 查核
 
 [← 回總覽](../README.md)
 
-兩個都放在本儲存庫的 [`skills/`](../skills)：`doc-drift-check` 改寫自外部上游，`handoff-reader-test` 是原創。
+三個 Skill 都用來檢查寫給人或代理看的文字：文件有沒有過期、交接文件夠不夠用、Skill 的規則有沒有互相矛盾。
+
+| Skill | 回答的問題 | 型態 |
+|---|---|---|
+| [`doc-drift-check`](#doc-drift-check) | 程式改過之後，哪些文件要重新查核？ | 自有改寫 |
+| [`handoff-reader-test`](#handoff-reader-test) | 只看這份交接文件，接手的人做得下去嗎？ | 自有原創 |
+| [`skill-consistency-check`](#skill-consistency-check) | 這個 Skill 的規則有沒有自相矛盾？ | 外部上游 |
 
 ### `doc-drift-check`
 
@@ -36,3 +42,21 @@
 - 驗證狀態：只在 Linux 做過結構與文字檢查；讀者提示詞沒有實際交給子代理跑過，也沒有在 Windows 或 Codex 上執行過
 - 來源：本儲存庫 [skills/handoff-reader-test](../skills/handoff-reader-test)（入口 `SKILL.md`；MIT 授權）
 - 性質：week833 的原創 Skill。構想來自 [anthropics/skills](https://github.com/anthropics/skills) 的 `doc-coauthoring` 其中的讀者測試階段；該資料夾沒有授權聲明，所以沒有使用它的任何文字，詳見 [NOTICE.md](../skills/handoff-reader-test/NOTICE.md)
+
+### `skill-consistency-check`
+
+> **用途：找出一個 Skill 資料夾內互相矛盾的規則。** 例如一個檔案要求的事被另一個檔案禁止、兩處的上限值對不上，或照某條規則做就一定會踩到另一條規則。先由獨立的子代理讀原文找出候選，再由負責報告的代理逐項對照原文核對，最後用腳本合併成附 `file:line`、原文引用與判定理由的報告。
+
+- 適用：自己的 Skill 改版後、發布前檢查；或採用多檔案的第三方 Skill 之前，先看它的指示有沒有自相矛盾
+- 不做：不安裝任何東西、不修改被檢查的資料夾、不代為修正，只回報
+- 檢查範圍：只讀含 `SKILL.md` 的資料夾裡 `README` 以外的 `.md` 檔；不讀腳本，也不讀資料夾以外的文件（例如專案的 `AGENTS.md`）
+- 判定：只要有一項確認的矛盾就是「需要修改」（結束碼 1）；沒有確認的矛盾、但有無法判定的候選時是「無法判定」（3）；兩者都沒有時，只代表檢查範圍內「通過」（0）
+- 腳本：`plan_groups.py` 與 `merge_report.py` 只用 Python 標準函式庫，沒有連網、子程序或憑證相關的程式碼；`merge_report.py` 會拒絕把報告寫進被檢查的資料夾，其餘中間檔的位置靠指示約束
+- ⚠️ 成熟度：上游標示為需要人工複核的預覽版，並寫明有一種已知誤判還沒解決（用範圍較窄的證據確認範圍過大的主張）。修改或發布之前要自己對照原文，不要把報告或結束碼當成自動放行的依據
+- ⚠️ 需要子代理：`SKILL.md` 寫明沒有子代理功能就停止
+- ⚠️ 驗證範圍：上游自述偵測步驟只在 Claude Sonnet、約 25,000 tokens 的 Skill 上驗證過，後來加入的逐項核對步驟不在驗證範圍內；用其他模型（含 Codex 使用的模型）時，報告會帶「未驗證」警告
+- ⚠️ 檢查第三方 Skill 時：要另外交代子代理只閱讀、不執行被檢查的內容
+- 說明文件：資料夾內有繁體中文版 `README.zh-TW.md`
+- 安裝注意：上游只記載整包安裝（Claude Code：`/plugin marketplace add kouko/monkey-skills` 後 `/plugin install skill-dev-toolkit@monkey-skills`，一次裝入 6 個 Skill）；給 Codex 的 `.codex/INSTALL.md` 要連結的根目錄 `skills/` 在 repo 中不存在。文件中的指令是 `python3` 與 bash 寫法，Windows 上需要改寫
+- 來源：[kouko/monkey-skills/skill-dev-toolkit/skills/skill-consistency-check](https://github.com/kouko/monkey-skills/tree/main/skill-dev-toolkit/skills/skill-consistency-check)（入口 `SKILL.md`；MIT 授權）
+- 查核版本：`02b7581`（2026-12-01）

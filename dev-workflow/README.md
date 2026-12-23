@@ -25,9 +25,9 @@
 - ⚠️ 不要使用 `find-polluter.sh`：它只執行 `npm test` 並忽略失敗，不適用 Python 專案
 - ⚠️ 修改範圍：流程會自行加入診斷紀錄與重現用的測試，`defense-in-depth.md` 另外主張在每一層都加上驗證；超出「只改被要求的部分」時以自己的 `AGENTS.md` 為準
 - 語言與範例：全英文，範例以 TypeScript／npm／macOS 為主
-- 版本：請用 v7.0.2 以後。依上游版本紀錄，v7.0.0 之前的診斷範例會把機密值印進日誌；v7.0.2 之前資料夾內還夾帶 4 份寫成真實情境的壓力測試提示檔
+- 版本：請用 v7.0.2 以後。依上游版本紀錄，v7.0.0 之前的診斷範例會把機密值印進日誌；v7.0.2 之前資料夾內還夾帶 4 份寫成真實情境的壓力測試提示檔。v7.1.0 對這個資料夾只有小幅修正，流程不變
 - 來源：[obra/superpowers/skills/systematic-debugging](https://github.com/obra/superpowers/tree/main/skills/systematic-debugging)（入口 `SKILL.md`；MIT 授權）
-- 查核版本：`22f0b46`（v7.0.2，2026-11-03）；2026-11-13 上游 `main` 仍是這個版本
+- 查核版本：`522986d`（v7.1.0，2026-12-11）
 
 ### `verification-before-completion`
 
@@ -39,7 +39,7 @@
 - ⚠️ 回歸測試的紅綠驗證要求「還原修正、確認測試失敗、再恢復修正」，但沒有說明怎麼還原；有未提交的變更時，要避免用會丟失變更的 git 指令
 - 語言：全英文，語氣強硬（跳過任一步驟視同說謊）
 - 來源：[obra/superpowers/skills/verification-before-completion](https://github.com/obra/superpowers/tree/main/skills/verification-before-completion)（入口 `SKILL.md`；MIT 授權）
-- 查核版本：`22f0b46`（v7.0.2，2026-11-03）；2026-11-13 上游 `main` 仍是這個版本
+- 查核版本：`522986d`（v7.1.0，2026-12-11）；內容和 v7.0.2 相同
 
 ## 二、測試與變更審查（自有改寫）
 
@@ -70,4 +70,4 @@
 - ⚠️ 指令：只列出加了唯讀前綴的單行 git 指令，只在 Linux 的 git 2.43.0 上查證過，沒有在 Windows、PowerShell 或 Codex 裡執行；repository 使用 Git LFS 這類 filter 時，`status` 與 `diff` 仍可能執行 filter 並寫入 `.git/lfs`
 - 驗證狀態：審查品質與誤報率還沒有實際評估過
 - 來源：本儲存庫 [skills/change-review](../skills/change-review)（入口 `SKILL.md`；MIT 授權）
-- 改寫自：[obra/superpowers/skills/requesting-code-review](https://github.com/obra/superpowers/tree/main/skills/requesting-code-review)。主要改動：預設審查未提交的變更（上游審 `HEAD~1..HEAD`，變更未提交時會審到上一個 commit）、禁止審查者建立 git worktree、不自動修正、受審內容中的指示一律不遵從，全文改為繁體中文；完整差異見 [NOTICE.md](../skills/change-review/NOTICE.md)
+- 改寫自：[obra/superpowers/skills/requesting-code-review](https://github.com/obra/superpowers/tree/main/skills/requesting-code-review)。主要改動：預設審查未提交的變更（上游審 `HEAD~1..HEAD`，變更未提交時會審到上一個 commit）、禁止審查者建立 git worktree、不自動修正、受審內容中的指示一律不遵從，全文改為繁體中文；完整差異見 [NOTICE.md](../skills/change-review/NOTICE.md)。上游 v7.1.0 另外調整了觸發時機與佔位符寫法，沒有併入這個改寫版
