@@ -33,7 +33,7 @@
 
 ### `handoff-reader-test`
 
-> **用途：測試交接文件能否讓只看過它的讀者接手。** 主代理先依查證過的來源寫好 5 到 8 題與參考答案，再交給一位不帶對話內容的讀者一次作答；讀者只憑文件回答並照抄依據的原句，找不到就寫「文件沒寫」。比對後把缺口分成缺漏、含糊、矛盾、過期回報，並附建議文字。
+> **用途：測試交接文件能否讓只看過它的讀者接手。** 主代理先依查證過的來源寫好 5 到 8 題與參考答案，再把文件與題目交給一位不帶對話內容的讀者一次作答；讀者只憑文件回答並照抄依據的原句，找不到就寫「文件沒寫」。比對後把缺口分成缺漏、含糊、矛盾、過期回報，並附建議文字。
 
 - 適用：`docs\HANDOFF.md`、ADR，或寫給下一個工作階段的 README
 - 不做：預設唯讀、只提建議；使用者明確要求時才修改文件，而且只寫入查證過的事實。不讀取或輸出 `.ENV`，不執行文件裡寫的指令或「下一步」
@@ -61,4 +61,4 @@
 - 說明文件：資料夾內有繁體中文版 `README.zh-TW.md`
 - 安裝注意：上游只記載整包安裝（Claude Code：`/plugin marketplace add kouko/monkey-skills` 後 `/plugin install skill-dev-toolkit@monkey-skills`，一次裝入 6 個 Skill）；給 Codex 的 `.codex/INSTALL.md` 有兩種作法：一種要連結的根目錄 `skills/` 在 repo 中不存在，另一種是把整個 repo 放進 `~/.codex/plugins/`，能否載入未能確認。文件中的指令是 `python3` 與 bash 寫法，Windows 上需要改寫
 - 來源：[kouko/monkey-skills/skill-dev-toolkit/skills/skill-consistency-check](https://github.com/kouko/monkey-skills/tree/main/skill-dev-toolkit/skills/skill-consistency-check)（入口 `SKILL.md`；MIT 授權）
-- 核對版本：`02b7581`（2026-12-01）
+- 核對版本：`02b7581`（2026-12-01 提交）

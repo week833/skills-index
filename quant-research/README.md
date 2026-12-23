@@ -24,7 +24,7 @@
 - 報告語言：英文
 - 安裝注意：只要這一個時，複製 `skills/residual-edge-analyzer/` 資料夾（上游記載的 Claude Code 位置是 `~/.claude/skills/` 或專案的 `.claude/skills/`）；上游另有 Codex 外掛路線（`codex plugin marketplace add tradermonty/claude-trading-skills` 後 `codex plugin add trading-skills-backtesting@claude-trading-skills`），但會一次裝入 18 個 Skill；`SKILL.md` 的交接段落提到同一個 repo 的 `backtest-expert`、`signal-postmortem`、`trade-performance-coach`，那只是文字指引、不是相依，不必連帶安裝。`SKILL.md` 的指令以上游 repo 根目錄為準，而且是 `python3` 與 bash 寫法，單獨複製後或在 Windows 上要改寫
 - 來源：[tradermonty/claude-trading-skills/skills/residual-edge-analyzer](https://github.com/tradermonty/claude-trading-skills/tree/main/skills/residual-edge-analyzer)（入口 `SKILL.md`；MIT 授權）
-- 核對版本：`592b7b3`（2026-12-23）；這個資料夾的內容和 2026-11-13 逐句核對時的 `163ceb4` 相同
+- 核對版本：`592b7b3`（2026-12-23 提交）；這個資料夾的內容和 2026-11-13 逐句核對時的 `163ceb4` 相同
 
 ### `shap-model-audit`
 

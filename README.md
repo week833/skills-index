@@ -19,7 +19,7 @@
 
 ## 全部 Skill 速查
 
-安裝注意與完整限制寫在[分類一覽](#分類一覽)列出的說明頁，核對版本列在本頁最後兩張表；第三方服務、金鑰與付費的主要提醒見[補充注意事項](#補充注意事項)。
+安裝注意與完整限制寫在[分類一覽](#分類一覽)列出的說明頁，核對版本列在本頁最後兩張表；`skills/` 內 5 個 Skill 的安裝位置，以及第三方服務、金鑰與付費的主要提醒，見[補充注意事項](#補充注意事項)。
 
 ### 台股資料研究
 
@@ -55,9 +55,9 @@
 | Skill | 一句話用途 | 注意 | 來源 |
 |---|---|---|---|
 | `systematic-debugging` | **出錯時先找根因再修**：重現、比對近期變更、一次只驗證一個假設，連續三次修不好就停下來討論 | 只取單一資料夾，不要整包安裝；會自行加入診斷紀錄與測試；須明訂除錯輸出不得印出 token | [obra/superpowers/skills/systematic-debugging](https://github.com/obra/superpowers/tree/main/skills/systematic-debugging) |
-| `verification-before-completion` | **宣稱完成前先拿出證據**：重跑能證明的指令並讀完輸出，才說完成、已修正或測試通過 | 只取單一資料夾，不要整包安裝；先指定可以安全重跑的指令 | [obra/superpowers/skills/verification-before-completion](https://github.com/obra/superpowers/tree/main/skills/verification-before-completion) |
+| `verification-before-completion` | **宣稱完成前先拿出證據**：重跑能證明該說法的指令並讀完輸出，才說完成、已修正或測試通過 | 只取單一資料夾，不要整包安裝；先指定可以安全重跑的指令 | [obra/superpowers/skills/verification-before-completion](https://github.com/obra/superpowers/tree/main/skills/verification-before-completion) |
 | `trustworthy-tests` | **替研究程式寫可信的測試**：先看到測試因斷言失敗，才讓它通過；附 8 種前視（時間點正確性）測試樣式與可執行範例 | 自有改寫；不刪除既有程式；突變檢查會暫時改動程式檔，要先經同意 | [skills/trustworthy-tests](skills/trustworthy-tests) |
-| `change-review` | **接受變更前做唯讀、附證據的審查**：預設看尚未提交的修改，對照需求、專案規則與八項研究程式檢核表（含前視、可重現性、機密） | 自有改寫；只在明確要求時使用，不修正任何東西；獨立審查需要子代理 | [skills/change-review](skills/change-review) |
+| `change-review` | **接受變更前做唯讀、附證據的審查**：預設看尚未提交的修改，對照需求、專案規則與八項研究程式檢核表（含前視、可重現性、機密） | 自有改寫；只在明確要求時使用，不修正任何東西；獨立審查需要子代理或另開工作階段 | [skills/change-review](skills/change-review) |
 
 ### 文件與 Skill 查核
 
@@ -86,7 +86,7 @@
 
 | Skill | 一句話用途 | 注意 | 來源 |
 |---|---|---|---|
-| `generating-dot-assets` | 依文字描述生成道具圖，再處理成指定尺寸的透明像素 PNG | 需要生圖工具、Node.js 與 ImageMagick | [abagames/agentic-gamedev-skills](https://github.com/abagames/agentic-gamedev-skills/blob/main/.agents/skills/generating-dot-assets/SKILL.md) |
+| `generating-dot-assets` | 依文字描述生成道具圖，再處理成指定尺寸、背景透明的像素圖（PNG） | 需要生圖工具、Node.js 與 ImageMagick | [abagames/agentic-gamedev-skills](https://github.com/abagames/agentic-gamedev-skills/blob/main/.agents/skills/generating-dot-assets/SKILL.md) |
 | `tileset` | 製作可銜接的地形圖塊與自動拼接素材 | 需要 Python 3，不需要生圖工具；要安裝整個 `pixel-art` 外掛（Claude Code）；先指定引擎與圖塊格線 | [melodic-software/claude-code-plugins](https://github.com/melodic-software/claude-code-plugins/blob/main/plugins/pixel-art/skills/tileset/SKILL.md) |
 
 ### 遊戲介面、分層場景與視覺特效
@@ -107,11 +107,11 @@
 
 > `skills/` 裡的 `trustworthy-tests`、`change-review`、`doc-drift-check`、`handoff-reader-test`、`shap-model-audit` 依 week833 自己的規則寫成（繁體中文、只供研究不下單、token 只放 `.ENV`、先分析後修改、未驗證的事不寫成事實）。安裝時把整個資料夾複製到代理讀取 Skill 的位置：Codex 是 `~/.agents/skills/` 或專案的 `.agents/skills/`，Claude Code 是 `~/.claude/skills/` 或專案的 `.claude/skills/`。驗證過的只有腳本、範例、指令、文字與部分步驟，而且只在 Linux 上；五個都還沒有以 Skill 的形式在 Claude Code、Codex 或 Windows 上從頭到尾用過。
 
-> `ppt-master` 的來源是本帳號的 Fork，沒有自有修改，停在 `6.8.0`；上游 [hugohe3/ppt-master](https://github.com/hugohe3/ppt-master) 在 2026-12-23 發布了 `8.1.0`，用外掛市集安裝時裝到的是上游版本。只給主題時會自動上網查資料，旁白預設會把講稿文字送到微軟的線上語音服務，見 [presentation/README.md](presentation/README.md)。
+> `ppt-master` 的來源是本帳號的 Fork，沒有自有修改，停在 `6.8.0`；上游 [hugohe3/ppt-master](https://github.com/hugohe3/ppt-master) 在 2026-12-23 發布了 `8.1.0`，用外掛市集安裝時裝到的是上游版本。只給主題或提供的資料不足時會自動上網查資料，旁白預設會把講稿文字送到微軟的線上語音服務，見 [presentation/README.md](presentation/README.md)。
 
 > ⚠️ 三個 `layer-*` Skill 要連到第三方雲端服務 Layer 才能生圖，每次生成都會消耗點數，單次或整批的總價超過 20 點才會先詢問，參考圖也會上傳；同一來源的共用 Skill 要一起安裝，見 [game-art/README.md](game-art/README.md)。
 
-> ⚠️ `OpenGame` 要自備模型 API 金鑰，沒有指定推理模型的供應商時，會把 `OPENAI_API_KEY` 送到阿里雲；無介面模式會自動允許寫檔與改檔，加上 `--yolo` 則任何指令都直接執行；使用統計預設開啟並傳到阿里雲。使用前先看 [game-art/README.md](game-art/README.md)。
+> ⚠️ `OpenGame` 要自備模型 API 金鑰，沒有設定 `OPENAI_BASE_URL`，或沒有指定推理模型的供應商時，會把 `OPENAI_API_KEY` 送到阿里雲；無介面模式會自動允許寫檔與改檔，加上 `--yolo` 則任何指令都直接執行；使用統計預設開啟並傳到阿里雲。使用前先看 [game-art/README.md](game-art/README.md)。
 
 ## 全部儲存庫歸類
 

@@ -32,7 +32,7 @@
 - 語言與範例：全英文，範例以 TypeScript／npm／macOS 為主
 - 版本：請用 v7.0.2 以後。依上游版本紀錄，v7.0.0 之前的診斷範例會把機密值印進日誌；v7.0.2 之前資料夾內還夾帶 4 份寫成真實情境的壓力測試提示檔。v7.1.0 對這個資料夾只有小幅修正，流程不變
 - 來源：[obra/superpowers/skills/systematic-debugging](https://github.com/obra/superpowers/tree/main/skills/systematic-debugging)（入口 `SKILL.md`；MIT 授權）
-- 核對版本：`522986d`（v7.1.0，2026-12-11）
+- 核對版本：`522986d`（v7.1.0，2026-12-11 提交）
 
 ### `verification-before-completion`
 
@@ -44,7 +44,7 @@
 - ⚠️ 回歸測試的紅綠驗證要求「還原修正、確認測試失敗、再恢復修正」，但沒有說明怎麼還原；有未提交的變更時，要避免用會丟失變更的 git 指令
 - 語言：全英文，語氣強硬（跳過任一步驟視同說謊）
 - 來源：[obra/superpowers/skills/verification-before-completion](https://github.com/obra/superpowers/tree/main/skills/verification-before-completion)（入口 `SKILL.md`；MIT 授權）
-- 核對版本：`522986d`（v7.1.0，2026-12-11）；內容和 v7.0.2 相同
+- 核對版本：`522986d`（v7.1.0，2026-12-11 提交）；內容和 v7.0.2 相同
 
 ## 二、測試與變更審查（自有改寫）
 
@@ -71,7 +71,7 @@
 - 範圍：預設是未暫存與已暫存的差異，以及未追蹤檔案的內容；使用者指名時才審查 commit、範圍或分支，不會為了產生範圍而 commit
 - 不做：不修正任何東西、不 commit、不 push；主代理逐項核對審查者的發現後回報，修不修、修哪幾項由使用者決定。不連網，不執行會抓資料、傳訊息或訓練模型的程式；測試只在使用者指名指令時照原文執行
 - 觸發：只在明確要求時使用（`allow_implicit_invocation: false`）
-- ⚠️ 獨立性：要做到獨立審查，需要能派出不帶對話內容的子代理（Codex 是否提供未能確認）；沒有時由同一個代理審查，報告會標示是否獨立
+- ⚠️ 獨立性：獨立審查需要不帶對話內容的子代理（Codex 是否提供未能確認），或另開沒有參與過這次變更的工作階段；其他情況由同一個代理審查，報告會標示「非獨立審查」
 - ⚠️ 指令：只列出加了唯讀前綴的單行 git 指令，只在 Linux 的 git 2.43.0 上查證過，沒有在 Windows、PowerShell 或 Codex 裡執行；儲存庫使用 Git LFS 這類 filter 時，`status` 與 `diff` 仍可能執行 filter 並寫入 `.git/lfs`
 - 驗證狀態：沒有用子代理實際跑過完整流程；審查品質與誤報率還沒有評估過
 - 來源：本儲存庫 [skills/change-review](../skills/change-review)（入口 `SKILL.md`；MIT 授權）

@@ -24,7 +24,7 @@
 
 | Skill 與原作者 | 用途 | 使用條件與檢查重點 |
 |---|---|---|
-| [generating-dot-assets](https://github.com/abagames/agentic-gamedev-skills/blob/main/.agents/skills/generating-dot-assets/SKILL.md) · abagames | 依文字描述生成道具圖，再處理成指定尺寸的透明像素 PNG，可指定共用色盤 | 需要生圖工具、Node.js 與 ImageMagick。腳本直接呼叫 `convert` 與 `identify`；Windows 內建的磁碟轉換工具也叫 `convert.exe`，使用前先確認兩個指令執行到的都是 ImageMagick（未實測）。以遊戲實際尺寸檢查輪廓，核對畫布大小、顏色數與透明邊角。 |
+| [generating-dot-assets](https://github.com/abagames/agentic-gamedev-skills/blob/main/.agents/skills/generating-dot-assets/SKILL.md) · abagames | 依文字描述生成道具圖，再處理成指定尺寸、背景透明的像素圖（PNG），可指定共用色盤 | 需要生圖工具、Node.js 與 ImageMagick。腳本直接呼叫 `convert` 與 `identify`；Windows 內建的磁碟轉換工具也叫 `convert.exe`，使用前先確認兩個指令執行到的都是 ImageMagick（未實測）。以遊戲實際尺寸檢查輪廓，核對畫布大小、顏色數與透明邊角。 |
 | [tileset](https://github.com/melodic-software/claude-code-plugins/blob/main/plugins/pixel-art/skills/tileset/SKILL.md) · melodic-software | 製作可銜接的地形圖塊與自動拼接素材 | 不需要生圖工具，由 Python 3 標準函式庫繪製，指令固定用 `python3`。是 Claude Code 外掛，腳本與參考檔在外掛根目錄，要安裝整個 `pixel-art` 外掛。先指定引擎與圖塊格線。以 3×3 重複鋪排檢查接縫，再用小地圖測試轉角。 |
 
 ## 遊戲介面與圖示
@@ -53,8 +53,8 @@
 - 型態：Fork（上游 [leigest519/OpenGame](https://github.com/leigest519/OpenGame)，作者為香港中文大學 MMLab 的研究團隊），沒有自有修改；`main` 與 `doc-links` 兩個分支都和上游相同。README 所說的「Game Skill」是程式內建的能力，repo 內沒有 `SKILL.md`
 - 版本：`0.6.0`（commit `c9bea37`）；Apache-2.0 授權；代理核心來自 qwen-code
 - 需求：Node.js 20 以上，從原始碼安裝與建置；要自備模型 API 金鑰（主要模型用 OpenAI 相容介面），推理與圖片模型的供應商和金鑰要另外設定，影片與音訊的可以省略
-- 需求（路徑與系統）：不在 repo 的 `agent-test/games/` 底下執行時，要用環境變數 `GAME_TEMPLATES_DIR` 與 `GAME_DOCS_DIR` 指定範本與文件的絕對路徑；搭建範本的指令是 bash 寫法，在 Windows 上會交給 `cmd.exe` 執行，未實測
-- ⚠️ 金鑰會送到別家：只設定 `OPENAI_API_KEY`、沒有指定推理模型的供應商時，`0.6.0` 的程式碼會當成使用阿里雲，把這把金鑰連同遊戲描述送過去。第一次執行之前，先依[設定說明](https://github.com/week833/OpenGame/blob/main/docs/users/configuration/api-keys.md)設定 `OPENGAME_REASONING_PROVIDER` 與對應的金鑰、網址和模型
+- 需求（路徑與系統）：不在 repo 的 `agent-test/games/` 底下執行時，要用環境變數 `GAME_TEMPLATES_DIR` 與 `GAME_DOCS_DIR` 指定範本與文件的絕對路徑；複製範本的指令是 bash 寫法，在 Windows 上會交給 `cmd.exe` 執行，未實測
+- ⚠️ 金鑰會送到別家：`0.6.0` 的程式碼有兩處預設連到阿里雲。沒有設定 `OPENAI_BASE_URL` 時，主要模型會把 `OPENAI_API_KEY` 連同整段對話送過去（上游文件寫這項可省略、預設是 OpenAI，和程式碼不符）；沒有指定推理模型的供應商時，即使設了 `OPENAI_BASE_URL`，也會把這把金鑰連同遊戲描述送過去。第一次執行之前，先設定 `OPENAI_BASE_URL`，再依[設定說明](https://github.com/week833/OpenGame/blob/main/docs/users/configuration/api-keys.md)設定 `OPENGAME_REASONING_PROVIDER` 與對應的金鑰、網址和模型
 - ⚠️ 執行權限：無介面模式會自動允許寫檔與改檔，但預設不能執行指令列指令，這時沒辦法複製範本、建置或試跑遊戲。README 的快速開始範例加了 `--yolo`，任何指令都會以你的帳號權限直接執行，放在獨立資料夾也擋不住；文件寫 `--yolo` 會自動開啟沙箱，`0.6.0` 的程式碼並沒有這樣做。要用 `--yolo` 時，請在虛擬機或容器內執行
 - ⚠️ 使用統計預設開啟，會把工具名稱、模型名稱與執行時間等資料傳到阿里雲的收集端點。文件寫明不收集提示詞與檔案內容，但 `0.6.0` 的程式碼還會送出工具的錯誤訊息（可能含本機檔案路徑）、模型 API 位址與固定的安裝識別碼。第一次執行之前，先在 `~/.qwen/settings.json` 寫入 `{"privacy": {"usageStatisticsEnabled": false}}` 關閉；檔案已存在時只加入 `privacy` 這一項
 
