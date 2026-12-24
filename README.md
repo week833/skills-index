@@ -71,7 +71,7 @@
 
 | Skill | 一句話用途 | 注意 | 來源 |
 |---|---|---|---|
-| `ppt-master` | **從文件或主題生成可編輯 PPTX 簡報**，也能套範本、重建與美化既有簡報，或加旁白／動畫、做成旁白自動播放影片 | Fork，沒有自有修改，停在 6.8.0（上游已到 8.1.0）；需先 `pip install` 相依套件；檔案約 1.3 萬個 | [week833/ppt-master/skills/ppt-master](https://github.com/week833/ppt-master/tree/main/skills/ppt-master) |
+| `ppt-master` | **從文件或主題生成可編輯 PPTX 簡報**，也能套範本、重建與美化既有簡報，或加旁白／動畫、輸出有旁白的影片 | Fork，沒有自有修改（`main` 8.1.0、`v6` 6.8.0）；新做簡報預設不先確認，還會自行找圖、生圖；需先 `pip install` 相依套件 | [week833/ppt-master/skills/ppt-master](https://github.com/week833/ppt-master/tree/main/skills/ppt-master) |
 
 ### 角色立繪、動畫與多方向圖集
 
@@ -107,7 +107,7 @@
 
 > `skills/` 裡的 `trustworthy-tests`、`change-review`、`doc-drift-check`、`handoff-reader-test`、`shap-model-audit` 依 week833 自己的規則寫成（繁體中文、只供研究不下單、token 只放 `.ENV`、先分析後修改、未驗證的事不寫成事實）。安裝時把整個資料夾複製到代理讀取 Skill 的位置：Codex 是 `~/.agents/skills/` 或專案的 `.agents/skills/`，Claude Code 是 `~/.claude/skills/` 或專案的 `.claude/skills/`。驗證過的只有腳本、範例、指令、文字與部分步驟，而且只在 Linux 上；五個都還沒有以 Skill 的形式在 Claude Code、Codex 或 Windows 上從頭到尾用過。
 
-> `ppt-master` 的來源是本帳號的 Fork，沒有自有修改，停在 `6.8.0`；上游 [hugohe3/ppt-master](https://github.com/hugohe3/ppt-master) 在 2026-12-23 發布了 `8.1.0`，用外掛市集安裝時裝到的是上游版本。只給主題或提供的資料不足時會自動上網查資料，旁白預設會把講稿文字送到微軟的線上語音服務，見 [presentation/README.md](presentation/README.md)。
+> ⚠️ `ppt-master` 的來源是本帳號的 Fork，沒有自有修改：`main` 是 `8.1.0`，`v6` 分支保留 `6.8.0`；用外掛市集安裝時裝到的是上游版本。`8.1.0` 新做簡報預設一次做完、不先確認，還會自行上網查資料、找圖、生圖，設定了生圖服務就會直接呼叫，可能產生費用；流程會要代理查看 `.env`，金鑰可能因此進入對話；要求加旁白時，會把講者備註的文字送到線上語音服務（預設是微軟）。想先看大綱，或想避開其中任何一項，寫法見 [presentation/README.md](presentation/README.md)。
 
 > ⚠️ 三個 `layer-*` Skill 要連到第三方雲端服務 Layer 才能生圖，每次生成都會消耗點數，單次或整批的總價超過 20 點才會先詢問，參考圖也會上傳；同一來源的共用 Skill 要一起安裝，見 [game-art/README.md](game-art/README.md)。
 
@@ -120,7 +120,7 @@
 | [stock](https://github.com/week833/stock) | **台股分析與研究程式**（Windows 本機 `D:\stock` 工作區）：單股收盤估計、次日 Top10、Telegram 報告傳送、資料驗證與環境設定；行情資料與全市場分析在 repo 外；不下單，報告僅供研究 | 程式（非 Skill） | 📈 股票與交易 | `a74eb97` |
 | [finmind-twstock-research-skill](https://github.com/week833/finmind-twstock-research-skill) | **FinMind 台股研究 Skill**（非 FinMind 官方） | Skill | 📈 股票與交易 | `5a8432c` |
 | [stock-mitake-ui-reference](https://github.com/week833/stock-mitake-ui-reference) | **三竹股市介面**導航與操作安全參考（公開包 `2.1.0`，82 項）；不是 API、不下單 | 參考文件 | 📈 股票與交易 | `4caf213` |
-| [ppt-master](https://github.com/week833/ppt-master) | **AI 簡報生成** Skill 工具包（`6.8.0`，沒有自有修改） | Fork（上游 [hugohe3/ppt-master](https://github.com/hugohe3/ppt-master)） | 📊 簡報製作 | `5e8856b`（`main` 與 `v6`） |
+| [ppt-master](https://github.com/week833/ppt-master) | **AI 簡報生成** Skill 工具包（`8.1.0`，沒有自有修改） | Fork（上游 [hugohe3/ppt-master](https://github.com/hugohe3/ppt-master)） | 📊 簡報製作 | `11f13e3`（`main`）、`5e8856b`（`v6`） |
 | [OpenGame](https://github.com/week833/OpenGame) | **用一句提示詞生成網頁遊戲**的 AI 代理框架（指令列工具，沒有自有修改） | Fork（上游 [leigest519/OpenGame](https://github.com/leigest519/OpenGame)，非 Skill） | 🎮 遊戲製作、美術與生圖 | `c9bea37` |
 | [windows-local-action-recorder](https://github.com/week833/windows-local-action-recorder) | **Windows 本機操作錄製與受控重播**：重播預設只試跑，未宣稱已在實機驗證 | 工具（非 Skill） | 🖥️ Windows 桌面自動化 | `f4694d2` |
 | [skills-index](https://github.com/week833/skills-index) | **全部 Skill 與儲存庫的功能分類索引**（本儲存庫，原 `week833/week833`）；`skills/` 放自有的 Skill | 文件＋Skill | 🗂️ 索引 | — |
