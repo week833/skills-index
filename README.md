@@ -117,7 +117,7 @@
 
 | 儲存庫 | 用途 | 型態 | 分類 | 核對版本 |
 |---|---|---|---|---|
-| [stock](https://github.com/week833/stock) | **台股分析與研究程式**（Windows 本機 `D:\stock` 工作區）：單股收盤估計、次日 Top10、Telegram 報告傳送、資料驗證與環境設定；行情資料與全市場分析在 repo 外；不下單，報告僅供研究 | 程式（非 Skill） | 📈 股票與交易 | `a74eb97` |
+| [stock](https://github.com/week833/stock) | **台股分析與研究程式**（Windows 本機 `D:\stock` 工作區）：單股 H1 收盤估計與 H63 三個月相對強弱、次日 Top10、Telegram 報告傳送、資料驗證與環境設定；行情資料與全市場分析在 repo 外；不下單，報告僅供研究 | 程式（非 Skill） | 📈 股票與交易 | `5764d01` |
 | [finmind-twstock-research-skill](https://github.com/week833/finmind-twstock-research-skill) | **FinMind 台股研究 Skill**（非 FinMind 官方） | Skill | 📈 股票與交易 | `5a8432c` |
 | [stock-mitake-ui-reference](https://github.com/week833/stock-mitake-ui-reference) | **三竹股市介面**導航與操作安全參考（公開包 `2.1.0`，82 項）；不是 API、不下單 | 參考文件 | 📈 股票與交易 | `4caf213` |
 | [ppt-master](https://github.com/week833/ppt-master) | **AI 簡報生成** Skill 工具包（`8.1.0`，沒有自有修改） | Fork（上游 [hugohe3/ppt-master](https://github.com/hugohe3/ppt-master)） | 📊 簡報製作 | `11f13e3`（`main`）、`5e8856b`（`v6`） |
@@ -147,4 +147,4 @@
 
 `skills/` 內 4 個改寫 Skill 依據的上游版本，以及 `handoff-reader-test` 的構想來源，記在各自的 `NOTICE.md`。
 
-查核日期：2026-12-23，依上面兩張表的版本核對 GitHub 上的公開內容。下列項目的來源自先前逐句核對後沒有變動，除了這次更正與補充的句子，沿用當時的結果：`stock` 的 `main` 分支與 `residual-edge-analyzer`（2026-11-13），`finmind-twstock-research-skill`、`stock-mitake-ui-reference`、`windows-local-action-recorder` 與 AI-Trader 的 6 個 Skill（2026-10-30）。
+查核日期：2026-12-23，依上面兩張表的版本核對 GitHub 上的公開內容；`stock` 於 2026-12-25 依新版本重新核對。下列項目的來源自先前逐句核對後沒有變動，除了當時更正與補充的句子，沿用先前的結果：`residual-edge-analyzer`（2026-11-13），`finmind-twstock-research-skill`、`stock-mitake-ui-reference`、`windows-local-action-recorder` 與 AI-Trader 的 6 個 Skill（2026-10-30）。
