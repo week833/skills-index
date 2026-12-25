@@ -50,24 +50,24 @@
 
 | 儲存庫 | 用途 | 型態 |
 |---|---|---|
-| [stock](https://github.com/week833/stock) | **台股分析與研究程式**（Windows 本機 `D:\stock` 工作區）：單股收盤估計、次日 Top10、Telegram 報告傳送、資料驗證與環境設定；組成見下表 | 程式（非 Skill） |
+| [stock](https://github.com/week833/stock) | **台股分析與研究程式**（Windows 本機 `D:\stock` 工作區）：單股 H1 收盤估計與 H63 三個月相對強弱、次日 Top10、Telegram 報告傳送、資料驗證與環境設定；組成見下表 | 程式（非 Skill） |
 | [stock-mitake-ui-reference](https://github.com/week833/stock-mitake-ui-reference) | **三竹股市介面導航與操作安全規範**（公開包 `2.1.0`，收錄 82 項功能的說明，不宣稱完整覆蓋），供 AI 建立安全的互動層；不是 API、不下單 | 參考文件 |
 
 ### `stock` 的程式組成
 
 | 組成 | 用途 | 主要入口 |
 |---|---|---|
-| 統一選單 | **一般使用者的單一起點**：次日 Top10、單股估計、Telegram、唯讀驗證、測試與環境選單，也轉呼叫外部的 MIX 全市場分析與中央資料更新 | [`programs\STOCK_TOOLS.cmd`](https://github.com/week833/stock/blob/main/programs/STOCK_TOOLS.cmd) |
-| 單股分析 | **個股 C0 收盤估計報告**（C0 是收盤到收盤的基準模型）：H1（訊號收盤到下一交易日收盤）與 H63（到第 63 個交易日收盤），輸出 PDF／JSON；不連網，只讀中央已發布資料 | [`programs\single_stock_analysis`](https://github.com/week833/stock/tree/main/programs/single_stock_analysis) 的 `1_執行個股分析與產生報告.cmd` |
-| 次日 Top10 | **次日 H1 收盤方向與報酬的 Top10 報告**：TWSE／TPEx 官方普通股池，優先用開盤前版模型，不可用時改用 C0；輸出 JSON、CSV、Excel、HTML | 根目錄 `一鍵次日Top10.cmd` → [`TWNextDayTop10`](https://github.com/week833/stock/tree/main/TWNextDayTop10) 的 `RUN_TOP10.cmd` |
-| 共用模型與讀取層 | **單股、Top10、MIX、Telegram 共用的資料讀取與 C0 模型**，以及與 C0 並行、納入前一晚美股的開盤前版 H1 模型 | [`programs\shared`](https://github.com/week833/stock/tree/main/programs/shared)（開盤前版每日入口 `RUN_PREOPEN_DAILY.cmd`） |
+| 統一選單 | **一般使用者的單一起點**：次日 Top10、單股報告、Telegram、唯讀驗證、測試與環境選單，也轉呼叫外部的 MIX 全市場分析與中央資料更新 | [`programs\STOCK_TOOLS.cmd`](https://github.com/week833/stock/blob/main/programs/STOCK_TOOLS.cmd) |
+| 單股分析 | **個股報告**：H1（訊號收盤到下一交易日收盤的估計，優先用開盤前版模型，不可用時改用收盤到收盤的 C0 基準）與 H63（三個月相對強弱：到第 63 個交易日收盤，報酬跑贏同日合格上市櫃股票中位數的機率，不是上漲機率；沒有啟用單股選定模型時仍是 C0 收盤估計），輸出 PDF／JSON；不連網，只讀中央已發布資料與兩個模型的本機快照 | [`programs\single_stock_analysis`](https://github.com/week833/stock/tree/main/programs/single_stock_analysis) 的 `1_執行個股分析與產生報告.cmd` |
+| 次日 Top10 | **次日 H1 收盤方向與報酬的 Top10 報告**：TWSE／TPEx 官方普通股池，優先用開盤前版模型（較舊的快照沿用並註記），不可用時改用 C0；輸出 JSON、CSV、Excel、HTML | 根目錄 `一鍵次日Top10.cmd` → [`TWNextDayTop10`](https://github.com/week833/stock/tree/main/TWNextDayTop10) 的 `RUN_TOP10.cmd` |
+| 共用模型與讀取層 | **單股、Top10、MIX、Telegram 共用的資料讀取與 C0 模型**，以及與 C0 並行的兩個模型：納入前一晚美股的開盤前版 H1，和單股 H63 用的三個月相對強弱模型（H63 U7） | [`programs\shared`](https://github.com/week833/stock/tree/main/programs/shared)（每日入口：開盤前版 `RUN_PREOPEN_DAILY.cmd`、H63 U7 `RUN_H63_XS_DAILY.cmd`） |
 | Telegram 傳送 | **個股查詢 Bot 與 MIX 正式報告傳送**（一則摘要＋`MIX_C0.xlsx`）；只傳已驗證的成品，不改分析結果 | [`programs\telegram_report_delivery`](https://github.com/week833/stock/tree/main/programs/telegram_report_delivery) 的 `RUN_COMMAND_BOT.cmd`、`RUN_SEND_MIX_REPORT.cmd` |
-| 資料驗證與驗收 | **檢查**中央資料 receipt、共用資料路徑、行情品質（預設不修復）、固定程式路徑與跨系統驗收狀態。預設都不修改行情資料，只有 `VALIDATE_MARKET_DATA_QUALITY.cmd` 以 legacy-history 模式明確加 `--repair-invalid` 時，才會改寫 D-stock 價格歷史快取。預設會寫結果檔的有三個：`RUN_ACCEPTANCE_CHECKS.cmd` 更新驗收快照 `D:\TWStockData\services\acceptance\latest.json`（加 `--structure-only` 則不寫）、`VERIFY_RUNTIME_DATA_PATHS.cmd` 寫入路徑健康快照（加 `--no-write` 則不寫）、`VERIFY_SHARED_DATA_RECEIPT.cmd` 驗證通過時寫入驗證結果 | [`shared_data_management`](https://github.com/week833/stock/tree/main/programs/shared_data_management) 的 `VERIFY_SHARED_DATA_RECEIPT.cmd`；`programs` 下的 `VERIFY_RUNTIME_DATA_PATHS.cmd`、`VALIDATE_MARKET_DATA_QUALITY.cmd`、`VERIFY_STABLE_PROGRAM_PATHS.cmd`；[`cross_system_validation`](https://github.com/week833/stock/tree/main/programs/cross_system_validation) 的 `RUN_ACCEPTANCE_CHECKS.cmd` |
+| 資料驗證與驗收 | **檢查**跨系統驗收狀態（含中央目前資料）、共用資料路徑、行情品質（預設不修復）與固定程式路徑。`VERIFY_SHARED_DATA_RECEIPT.cmd` 只供稽核舊版 v1 receipt，不適用於目前的中央資料。預設都不修改行情資料，只有 `VALIDATE_MARKET_DATA_QUALITY.cmd` 以 legacy-history 模式明確加 `--repair-invalid` 時，才會改寫 D-stock 價格歷史快取。預設會寫結果檔的有三個：`RUN_ACCEPTANCE_CHECKS.cmd` 更新驗收快照 `D:\TWStockData\services\acceptance\latest.json`（加 `--structure-only` 則不寫）、`VERIFY_RUNTIME_DATA_PATHS.cmd` 寫入路徑健康快照（加 `--no-write` 則不寫）、`VERIFY_SHARED_DATA_RECEIPT.cmd` 驗證通過時寫入驗證結果 | [`cross_system_validation`](https://github.com/week833/stock/tree/main/programs/cross_system_validation) 的 `RUN_ACCEPTANCE_CHECKS.cmd`；`programs` 下的 `VERIFY_RUNTIME_DATA_PATHS.cmd`、`VALIDATE_MARKET_DATA_QUALITY.cmd`、`VERIFY_STABLE_PROGRAM_PATHS.cmd`；[`shared_data_management`](https://github.com/week833/stock/tree/main/programs/shared_data_management) 的 `VERIFY_SHARED_DATA_RECEIPT.cmd` |
 | 環境設定 | **安裝／修復與驗證根目錄 `D:\stock\.venv` 的 Python 套件**（次日 Top10 用自己的 `TWNextDayTop10\.venv`，由 `TWNextDayTop10\SETUP_ENV.cmd` 另外建立），也可設定 Windows 使用者環境變數；另附 36 個外部研究來源的分類說明（5 類，每個來源一份 README，只供方法研究；已發布的 repo 內沒有下載這些來源的程式） | [`programs\environment_setup`](https://github.com/week833/stock/tree/main/programs/environment_setup) 的 `STOCK_SETUP_MANAGER.cmd` |
 | 維護 | **受控清理**：先產生預覽清單，明確確認後才套用 | [`programs\maintenance`](https://github.com/week833/stock/tree/main/programs/maintenance) 的 `PLAN_CLEANUP.ps1`、`APPLY_CLEANUP.ps1` |
 
 - ⚠️ 不能單獨執行：程式讀取 `D:\TWStockData` 的中央已發布行情，報告也寫回那裡；全市場正式分析在外部的 `D:\MIX All`，中央資料更新在 `D:\TWStockData\services\market_update`。這些都不在 repo 內
-- ⚠️ 不下單：repo 內沒有券商下單程式。Top10 報告的「使用限制」一律寫明僅供研究，正式資格、排序效果與交易效益尚未確認；採用開盤前版時另寫明命中率指收盤方向、不代表交易獲利，以及隔日開盤買進 Top10 在保留期（模型沒看過的資料）的平均報酬，依模型配方為負、約為零或未知。單股報告走 C0 路徑（沒有啟用單股選定模型）時：H1 以開盤前版為主要顯示的，在「開盤前版必要揭露」寫明命中率不代表交易獲利；其他情況寫明模型效果及交易效益未驗證
+- ⚠️ 不下單：repo 內沒有券商下單程式。Top10 報告的「使用限制」一律寫明僅供研究，正式資格、排序效果與交易效益尚未確認；採用開盤前版時另寫明命中率指收盤方向、不代表交易獲利，以及隔日開盤買進 Top10 在保留期（模型沒看過的資料）的平均報酬，依模型配方為負、約為零或未知。單股報告走 C0 路徑（沒有啟用單股選定模型）時：H1 以開盤前版為主要顯示的，在「開盤前版必要揭露」寫明命中率不代表交易獲利；其他情況寫明模型效果及交易效益未驗證。H63 顯示三個月相對強弱時，寫明不是上漲機率，也不是可成交報酬
 - ⚠️ 憑證：Telegram 的 Token 與 Chat ID 只放在被 Git 忽略的 `.ENV`；個股 Bot 只回應 `.ENV` 設定的私人 Chat ID
 - 需求：Windows；根目錄 `D:\stock\.venv` 與 `TWNextDayTop10` 各自的 `.venv`；次日 Top10 產生報告與環境檢查 `CHECK_ENV.cmd` 都需要 Codex runtime 快取中的 Node（`~/.cache/codex-runtimes/…/node.exe`）與專案本地的 `TWNextDayTop10\node_modules\@oai\artifact-tool`（兩者都不在 repo 內），缺少時不會產生任何報告檔（JSON／CSV／Excel／HTML）
 - AI 代理相關檔案（都不是 Skill，repo 內沒有 `SKILL.md`）：`AGENTS.md` 是給 Codex 等代理在 `D:\stock` 工作的規則（語言、先分析後修改、開工讀取順序、固定入口、不可破壞的契約）；`docs/CODEX_QUICK_REQUESTS.md` 是一行需求範本；`config/mitake_*.json` 是供代理查詢的三竹介面參考目錄（reference-only），與 `stock-mitake-ui-reference` 同屬三竹介面觀察資料
@@ -78,7 +78,7 @@
 |---|---|
 | 查台股資料、做研究分析 | `finmind-twstock-research` |
 | 產生次日 Top10 報告 | [stock](https://github.com/week833/stock) 的 `一鍵次日Top10.cmd` |
-| 產生個股收盤估計報告（H1／H63） | [stock](https://github.com/week833/stock) 的 `programs\single_stock_analysis` |
+| 產生個股報告（H1 收盤估計／H63 三個月相對強弱） | [stock](https://github.com/week833/stock) 的 `programs\single_stock_analysis` |
 | 用 Telegram 查個股或傳送 MIX 報告 | [stock](https://github.com/week833/stock) 的 `programs\telegram_report_delivery` |
 | 在 Windows 建好或檢查 stock 的 Python 環境 | [stock](https://github.com/week833/stock) 的 `programs\environment_setup\STOCK_SETUP_MANAGER.cmd` |
 | 查三竹股市畫面的導航與操作安全規範（參考文件，不下單） | [stock-mitake-ui-reference](https://github.com/week833/stock-mitake-ui-reference) |
